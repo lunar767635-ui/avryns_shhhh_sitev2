@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avryn's Shhh Site</title>
+
+<style>
+:root {
+  --bg: #08090d;
+  --panel: #14151c;
+  --text: #ffffff;
+  --muted: #92939f;
+  --accent: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 30% 40%,
+    #34343d 0%, transparent 35%),
+    radial-gradient(circle at 70% 60%,
+    #20212c 0%, transparent 35%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.12); }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 6%;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  color: white;
+}
+
+.panic {
+  background: #292a32;
+  padding: 11px 18px;
+  border-radius: 10px;
+  transition: .2s;
+}
+
+.panic:hover {
+  background: #444550;
+}
+
+main {
+  width: min(700px, 90%);
+  margin: 110px auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  letter-spacing: -3px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.search {
+  display: flex;
+  background: #191a22;
+  border: 1px solid #30313b;
+  border-radius: 15px;
+  margin-top: 40px;
+  padding: 8px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: transparent;
+  color: white;
+  outline: none;
+  border: none;
+  font-size: 15px;
+}
+
+.search button {
+  background: white;
+  color: black;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.panel {
+  margin-top: 25px;
+  padding: 22px;
+  background: #14151cdd;
+  border: 1px solid #292a32;
+  border-radius: 15px;
+  text-align: left;
+}
+
+.panel p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+#videoStatus {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #191a22;
+  border: 1px solid #383944;
+  text-align: left;
+}
+
+.settings {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.settings input {
+  accent-color: white;
+  margin-left: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #666873;
+  font-size: 11px;
+  padding: 25px;
+}
+
+/* Panic new tab */
+#panicPage {
+  display: none;
+  min-height: 100vh;
+  background: #f5f6f8;
+  color: #202124;
+  font-family: Arial, sans-serif;
+}
+
+.newtab {
+  width: min(600px, 90%);
+  margin: auto;
+  padding-top: 17vh;
+  text-align: center;
+}
+
+.newtab h1 {
+  font-size: 45px;
+  letter-spacing: -2px;
+  color: #444;
+}
+
+.newtab p {
+  margin-top: 15px;
+  color: #777;
+}
+
+.newtab input {
+  margin-top: 35px;
+  width: 100%;
+  padding: 17px;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 15px;
+}
+
+#clock {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div id="mainPage">
+
+<header>
+  <div class="logo">AVRYN'S SHHH.</div>
+  <button class="panic" onclick="panic()">PANIC ESC</button>
+</header>
+
+<main>
+  <h1>Stay curious.</h1>
+  <p class="subtitle">Your personal video dashboard.</p>
+
+  <form class="search" onsubmit="searchVideo(event)">
+    <input id="query" placeholder="Search videos..." autocomplete="off">
+    <button type="submit">SEARCH</button>
+  </form>
+
+  <div id="videoStatus">
+    <strong>⚠ Content unavailable</strong>
+    <p>This video was detected and blocked by your network.</p>
+    <p>CK-Express network restrictions may prevent access.</p>
+  </div>
+
+  <div class="panel">
+    <strong>Welcome back.</strong>
+    <p>Search for a video to check its availability.</p>
+  </div>
+
+  <div class="settings">
+    Background animation
+    <input type="checkbox" id="animation" checked
+      onchange="toggleAnimation()">
+  </div>
+</main>
+
+<footer>AVRYN'S SHHH SITE · v1.0</footer>
+</div>
+
+<!-- PANIC NEW TAB -->
+<div id="panicPage">
+  <div class="newtab">
+    <h1>New Tab</h1>
+    <p>Welcome.</p>
+    <div id="clock"></div>
+    <form onsubmit="fakeSearch(event)">
+      <input id="newSearch"
+        placeholder="Search the web or enter an address">
+    </form>
+  </div>
+</div>
+
+<script>
+function panic() {
+  document.getElementById("mainPage").style.display = "none";
+  document.getElementById("panicPage").style.display = "block";
+  document.title = "New Tab";
+  updateClock();
+}
+
+function restore() {
+  document.getElementById("panicPage").style.display = "none";
+  document.getElementById("mainPage").style.display = "block";
+  document.title = "Avryn's Shhh Site";
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    if (document.getElementById("mainPage").style.display === "none") {
+      restore();
+    } else {
+      panic();
+    }
+  }
+});
+
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString();
+}
+
+setInterval(() => {
+  if (document.getElementById("panicPage").style.display === "block") {
+    updateClock();
+  }
+}, 1000);
+
+function searchVideo(e) {
+  e.preventDefault();
+  const q = document.getElementById("query").value.trim();
+  if (!q) return;
+
+  document.getElementById("videoStatus").style.display = "block";
+  document.getElementById("videoStatus").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function fakeSearch(e) {
+  e.preventDefault();
+}
+
+function toggleAnimation() {
+  document.body.style.setProperty(
+    "--animation-state",
+    document.getElementById("animation").checked
+  );
+
+  document.body.classList.toggle(
+    "no-animation",
+    !document.getElementById("animation").checked
+  );
+}
+</script>
+
+<style>
+.no-animation::before {
+  animation: none !important;
+}
+</style>
+
+</body>
+</html>
